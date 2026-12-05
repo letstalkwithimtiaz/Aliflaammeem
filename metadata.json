@@ -1,0 +1,6 @@
+{
+  "name": "Alif Laam Meem Bookstore",
+  "description": "Authentic classical Islamic scholarship bookstore from Anantnag, Kashmir — Tafsir, Hadith, Seerah, Fiqh, and trusted translations delivered across India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
