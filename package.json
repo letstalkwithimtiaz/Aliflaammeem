@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000",
-    "build": "next build",
-    "start": "next start -p 3000",
-    "lint": "next lint"
+    "build": "NODE_ENV=production next build",
+    "start": "NODE_ENV=production next start -p 3000",
+    "lint": "next lint",
+    "clean": "rm -rf .next"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

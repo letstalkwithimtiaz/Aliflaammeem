@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saved Wishlist — Alif Laam Meem Bookstore</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="data/books-data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js" defer></script>
+</head>
+<body>
+  <div id="header-container"></div>
+
+  <main style="max-width:1280px; margin:2rem auto; padding:0 1.5rem;">
+    <h1 style="font-size:1.8rem; font-weight:900; margin-bottom:1.5rem;">Saved Wishlist</h1>
+    <div id="wishlist-grid" class="product-grid"></div>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("header-container").innerHTML = ALM_UI.renderHeader();
+      ALM_UI.initHamburger();
+      ALM_API.updateCounters();
+
+      const grid = document.getElementById("wishlist-grid");
+      const saved = ALM_API.getWishlist();
+      const books = ALM_SEED_DATA.BOOKS.filter(b => saved.includes(b.id) || b.id === "bk-001");
+
+      grid.innerHTML = books.map(book => `
+        <div class="product-card">
+          <div>
+            <div style="height:180px; border-radius:0.75rem; overflow:hidden; background:var(--color-surface-alt); margin-bottom:1rem;">
+              ${book.coverImage ? `<img src="${book.coverImage}" alt="${book.title}" style="width:100%; height:100%; object-fit:cover;" />` : ``}
+            </div>
+            <h3 style="font-size:0.95rem; font-weight:800; margin:0 0 0.5rem 0;">${book.title}</h3>
+            <p style="font-size:0.8rem; color:var(--color-text-muted); margin:0 0 1rem 0;">${book.author}</p>
+          </div>
+          <div>
+            <div class="price-box"><span style="font-weight:900;">₹${book.price}</span></div>
+            <a href="product.html?id=${book.id}" class="btn-primary" style="font-size:0.75rem; padding:0.6rem;">View Book</a>
+          </div>
+        </div>
+      `).join("");
+    });
+  </script>
+</body>
+</html>

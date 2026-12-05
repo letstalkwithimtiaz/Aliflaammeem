@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Checkout — Alif Laam Meem Bookstore</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="data/books-data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/ui.js" defer></script>
+</head>
+<body>
+  <div id="header-container"></div>
+
+  <main style="max-width:900px; margin:2rem auto; padding:0 1.5rem;">
+    <h1 style="font-size:1.8rem; font-weight:900; margin-bottom:1.5rem;">Secure Checkout &amp; Dispatch</h1>
+    <div style="background:var(--color-surface); border:1px solid var(--color-border); border-radius:1.5rem; padding:2rem; box-shadow:0 4px 16px var(--shadow-tint); display:flex; flex-direction:column; gap:1.5rem;">
+      <div>
+        <label style="display:block; font-weight:700; font-size:0.85rem; margin-bottom:0.5rem;">Full Name</label>
+        <input type="text" id="checkout-name" value="Imtiyaz Ahmad" style="width:100%; padding:0.75rem; border-radius:0.75rem; border:1px solid var(--color-border);" />
+      </div>
+      <div>
+        <label style="display:block; font-weight:700; font-size:0.85rem; margin-bottom:0.5rem;">Mobile Number</label>
+        <input type="text" id="checkout-mobile" value="9419012345" style="width:100%; padding:0.75rem; border-radius:0.75rem; border:1px solid var(--color-border);" />
+      </div>
+      <div>
+        <label style="display:block; font-weight:700; font-size:0.85rem; margin-bottom:0.5rem;">Delivery Address &amp; Pincode</label>
+        <textarea id="checkout-address" rows="2" style="width:100%; padding:0.75rem; border-radius:0.75rem; border:1px solid var(--color-border);">House 22, Mattan Road, Anantnag, J&amp;K 192101</textarea>
+      </div>
+      <button onclick="alert('Order placed successfully! Thank you for choosing Alif Laam Meem Bookstore.')" class="btn-primary">Place Secure Order</button>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("header-container").innerHTML = ALM_UI.renderHeader();
+      ALM_UI.initHamburger();
+      ALM_API.updateCounters();
+    });
+  </script>
+</body>
+</html>
